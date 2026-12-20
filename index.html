@@ -179,6 +179,7 @@ details summary{cursor:pointer;font-weight:600}
 .rows.aw a{align-items:center}.rows.aw i{font-style:normal;font-size:12px;font-weight:600;background:#f7bfd0;color:#2a2a2a;border-radius:999px;padding:3px 10px;margin-left:8px}
 .rows.aw a:hover i{background:#2a2a2a;color:#fff}
 .awimg{margin-top:22px;background:#efefed;border-radius:18px;padding:clamp(10px,2vw,18px);text-align:center}.awimg img{max-height:62vh;width:auto;max-width:100%;margin:0 auto;border-radius:10px;box-shadow:0 10px 26px -14px rgba(0,0,0,.35)}
+.two.one{grid-template-columns:minmax(0,1fr);max-width:640px;margin:0 auto}
 .sx{position:absolute;top:16px;right:22px;width:44px;height:44px;border-radius:50%;border:1.5px solid #2a2a2a;background:#fff;font-size:24px;line-height:1;cursor:pointer}
 .sx:hover{background:#f7bfd0}
 .sdlg[open] .sbox{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
@@ -307,8 +308,8 @@ function home(){return `
   <div id="impact"><h3>Impact</h3>${rows([['The Pad Project','Ambassador 2025–26'],['United Nations','UN / MUNs','#mun'],['Kuzhalosai','Community service'],['Exnora','Community service'],['Shore Guardians','Community service']])}</div></div></div>
 
  <div class="blk" id="awards"><h2>Recognition</h2><div class="div"><span class="tagp">Awards</span></div>
-  <div class="two" style="text-align:left"><div><h3>Awards &amp; scholarships</h3><div class="rows aw">${AW.map((x,i)=>`<a href="#award" data-open="aw${i}"><b>${e(x.t)}</b><span>${e(x.s)} <i>View</i></span></a>`).join('')}</div></div>
-  <div><h3>Essay competitions</h3>${rows([['Harvard Crimson',''],['John Locke Institute',''],['Queen’s Commonwealth','']])}</div></div></div>
+  <div class="two one" style="text-align:left"><div><h3>Awards &amp; scholarships</h3><div class="rows aw">${AW.map((x,i)=>`<a href="#award" data-open="aw${i}"><b>${e(x.t)}</b><span>${e(x.s)} <i>View</i></span></a>`).join('')}</div></div>
+  </div></div>
 
  <div class="blk bx" id="beyond"><p class="bk">When I’m not researching</p><h2 class="bt">Beyond class</h2>
   <div class="board" id="board"><svg class="blines" id="blines" aria-hidden="true"></svg>
