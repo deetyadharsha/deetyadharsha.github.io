@@ -301,7 +301,7 @@ function home(){return `
 
  <div class="blk" id="voice"><h2>Voice &amp; impact</h2><div class="div"><span class="tagp">Podcast &amp; impact</span></div>
   <div class="two" style="text-align:left"><div><h3>On air</h3>${rows([['All India Radio','Radio']])}</div>
-  <div id="impact"><h3>Impact</h3>${rows([['The Pad Project','Ambassador 2025–26'],['United Nations','UN / MUNs','#mun','mun'],['Kuzhalosai','Community service'],['Exnora','Community service'],['Shore Guardians','Community service']])}</div></div></div>
+  <div id="impact"><h3>Impact</h3>${rows([['The Pad Project','Ambassador 2025–26','#pad','pad'],['United Nations','UN / MUNs','#mun','mun'],['Kuzhalosai','Community service'],['Exnora','Community service'],['Shore Guardians','Community service']])}</div></div></div>
 
  <div class="blk" id="awards"><h2>Recognition</h2><div class="div"><span class="tagp">Awards</span></div>
   <div class="two one" style="text-align:left"><div><h3>Awards &amp; scholarships</h3><div class="rows aw">${AW.map((x,i)=>`<a href="#award" data-open="aw${i}"><b>${e(x.t)}</b><span>${e(x.s)} <i>View</i></span></a>`).join('')}</div></div>
@@ -368,6 +368,7 @@ document.addEventListener('click',ev=>{
  const o=ev.target.closest('[data-open]');
  if(o){ev.preventDefault();const k=o.dataset.open,d=$('sdlg');
   if(k==='stories'){$('sbn').textContent='6';$('sbody').innerHTML=`<small>RobinAge · 7 stories</small><h2 id="sdt">Stories</h2><p class="g">When I was 7 in the US, my mom had me write reflections on the books I read. I kept the habit and began writing my own stories.</p><div class="cards">${ST.map(s=>card('https://www.robinage.com/'+s[0]+'/',s[1],s[2],'RobinAge',1)).join('')}</div>`}
+  if(k==='pad'){$('sbn').textContent='♥';$('sbody').innerHTML=`<small>Impact · Ambassador program</small><h2 id="sdt">The Pad Project</h2><p class="g" style="max-width:62ch">I’m a 2025–26 Ambassador for The Pad Project (4 August 2025 – 31 May 2026), joining people around the world working to expand access to menstrual products and awareness, end period poverty and champion menstrual equity. As an ambassador I volunteer in education, advocacy and fundraising activities.</p><div class="awimg"><img src="images/awards/pad-project-ambassador.jpg" alt="The Pad Project 2025–2026 Ambassador Agreement Form"></div>`}
   if(k==='mun'){$('sbn').textContent='UN';$('sbody').innerHTML=munHTML()}
   if(k.startsWith('aw')){const x=AW[+k.slice(2)];$('sbn').textContent='★';$('sbody').innerHTML=`<small>${e(x.k)}</small><h2 id="sdt" style="font-size:clamp(30px,5vw,48px)">${e(x.t)}</h2><p class="g" style="max-width:62ch">${e(x.d)}</p>${x.l?`<a class="pill dk" href="${x.l[0]}" data-close>${e(x.l[1])} →</a>`:''}${x.img?`<div class="awimg"><img src="images/awards/${x.img}.jpg" alt="${e(x.t)} certificate"></div>`:''}`}
   if(k==='track'){$('sbn').textContent='1';const fig=(f,t,p,m)=>`<figure class="tf"><img src="images/track/${f}" alt="${e(t)} certificate, ${e(p)}" loading="lazy"><figcaption><b>${e(t)}</b><span class="${p.startsWith('First')?'g1':'g2'}">${e(p)}</span><em>${e(m)}</em></figcaption></figure>`;
