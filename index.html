@@ -10,7 +10,7 @@
 <meta property="og:image" content="images/portrait.jpg">
 <link rel="icon" href="images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--out:#dcdcd9;--card:#efefed;--white:#fbfbfa;--ink:#1c1c1c;--grey:#6f6f6c;--soft:#9a9a96;--line:#e2e2df}
 *{box-sizing:border-box;min-width:0}
@@ -112,6 +112,32 @@ details summary{cursor:pointer;font-weight:600}
 .nt h4{margin:16px 0 6px;font-size:15px}.nt h4:first-child{margin-top:0}
 .nt img{max-width:380px;width:100%;border-radius:12px;margin:8px 0 6px}
 @media(max-width:560px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dsec{position:relative;margin-top:clamp(56px,8vw,90px)}
+.dsec .hd{text-align:center;max-width:880px;margin:0 auto}
+.dtrack{position:relative}
+.dstick{position:sticky;top:0;height:100vh;min-height:520px;overflow:hidden}
+.dial{position:absolute;top:50%;left:var(--cx);width:0;height:0}
+.ring{position:absolute;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;border:1.5px solid #cfcfcb}
+.rot{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tk{position:absolute;left:0;top:0;transform-origin:0 0}
+.tk i{position:absolute;left:var(--r);top:-4px;margin-left:-4px;width:8px;height:8px;border-radius:50%;background:#c4c4c0;transition:background .3s,transform .3s}
+.tk button{position:absolute;left:calc(var(--r) + 34px);top:-30px;background:none;border:0;padding:6px;cursor:pointer;font:700 clamp(34px,4.4vw,52px)/1 "Space Mono",ui-monospace,monospace;color:#d3d3cf;letter-spacing:-.04em;transition:color .3s,opacity .4s}
+.tk button:hover{color:#a9a9a5}.tk button:focus-visible{outline:2px solid var(--ink);border-radius:6px}
+.tk.on i{background:var(--ink);transform:scale(1.15)}
+.tk.on button{opacity:0;pointer-events:none}
+.act{text-align:left;position:absolute;top:50%;left:calc(var(--cx) + var(--r) + 40px);right:clamp(8px,3vw,40px);transform:translateY(-50%);display:flex;align-items:center;gap:clamp(18px,3vw,40px);flex-wrap:wrap}
+.act .n{font:700 clamp(72px,11vw,132px)/.9 "Space Mono",ui-monospace,monospace;letter-spacing:-.05em;color:#3a3a3a}
+.act .t{max-width:300px}
+.act b{display:block;font-size:17px;font-weight:700;color:#3a3a3a}
+.act p{margin:4px 0 14px;font-size:clamp(16px,1.6vw,19px);line-height:1.45;color:var(--grey);font-weight:400}
+.act small{display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.act a{font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
+.act.fade .n,.act.fade .t{opacity:0;transform:translateY(8px)}
+.act .n,.act .t{transition:opacity .35s,transform .35s}
+.dfoot{position:absolute;right:clamp(8px,3vw,40px);bottom:28px;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--soft)}
+.dfoot span{width:46px;height:1px;background:#c9c9c5}.dfoot b{color:var(--ink);font-weight:600}
+@media(max-width:700px){.act{flex-direction:column;align-items:flex-start;gap:8px;right:4px}.act .n{font-size:58px}.act b{font-size:15.5px}.act p{font-size:15px}.tk button{font-size:24px;left:calc(var(--r) + 16px);top:-18px}}
+.tk.far button,.tk.far i{opacity:0;pointer-events:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.3s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -188,8 +214,12 @@ function home(){return `
   <a href="#impact">${icon.impact}<h3>Impact</h3><p>Community service, The Pad Project and the United Nations.</p></a>
  </div></div>
 
- <div class="blk" id="research"><h2>Selected research</h2><div class="div"><span class="tagp">Research</span></div>
-  <div class="cards">${R.filter(r=>r.img).map(r=>card('#'+r.id,r.img,r.t,r.c)).join('')}</div><h3 style="font-size:14px;color:var(--grey);margin:28px 0 10px 6px;text-align:left">More projects</h3>${rows(R.filter(r=>!r.img).map(r=>[r.t,r.c,'#'+r.id]))}</div>
+ <div class="dsec" id="research"><div class="hd"><h2>Selected research</h2><div class="div"><span class="tagp">Research</span></div><p class="g" style="margin:-12px 0 0;font-size:13.5px">Scroll to turn the dial</p></div>
+  <div class="dtrack" id="dtrack" style="height:${R.length*60+40}vh"><div class="dstick">
+   <div class="dial" id="dial" style="--cx:-260px;--r:440px"><div class="ring"></div><div class="rot" id="rot">${R.map((r,i)=>`<div class="tk" data-i="${i}"><i></i><button aria-label="${String(i+1).padStart(2,'0')} ${e(r.t)}">${String(i+1).padStart(2,'0').replace(/0/g,'Ø')}</button></div>`).join('')}</div></div>
+   <div class="act" id="act" style="--cx:-260px;--r:440px" aria-live="polite"></div>
+   <div class="dfoot"><em style="font-style:normal">Research</em><span></span><b id="dpos">01 / ${String(R.length).padStart(2,'0')}</b></div>
+  </div></div></div>
 
  <div class="blk" id="writing"><h2>Words I’ve written</h2><div class="div"><span class="tagp">Writing</span></div>
   <div class="cards">${W.map(w=>card(w[0],w[1],w[2],w[3],1)).join('')}</div>
@@ -220,9 +250,34 @@ function detail(r){
  return h+'</section>'+cta();
 }
 
+
+const BLURB={'quantum-clock':'modelling an atomic clock to detect gravitational redshift.','algal-research':'which algae pull heavy metals out of contaminated water.','asteroid-search':'hunting near-Earth objects in real telescope data.','indigo-carmine':'how indigo carmine dye forms complexes.','skateboard-modelling':'the maths behind a skateboard in motion.','gravity-carts':'how pulley radius changes a gravity cart’s speed.','citric-acid-chelation':'how citric acid binds iron in green leafy foods.'};
+let dialOff=null;
+function initDial(){
+ if(dialOff){dialOff();dialOff=null}
+ const tr=$('dtrack');if(!tr)return;
+ const dial=$('dial'),act=$('act'),rot=$('rot'),ticks=[...rot.children],n=R.length;
+ const mob=matchMedia('(max-width:700px)').matches;const r=mob?210:440,STEP=mob?34:19;dial.style.setProperty('--r',r+'px');act.style.setProperty('--r',r+'px');
+ const cx=mob?-150:-260;dial.style.setProperty('--cx',cx+'px');act.style.setProperty('--cx',(mob?cx-24:cx)+'px');
+ ticks.forEach((t,i)=>t.style.transform=`rotate(${i*STEP}deg)`);
+ let cur=-1;
+ const show=i=>{if(i===cur)return;cur=i;const x=R[i];
+  rot.style.transform=`rotate(${-i*STEP}deg)`;
+  ticks.forEach((t,k)=>{t.classList.toggle('on',k===i);const d=Math.abs(k-i);t.classList.toggle('far',mob?(d===1||d>2):d>3)});
+  act.classList.add('fade');
+  setTimeout(()=>{act.innerHTML=`<div class="n">${String(i+1).padStart(2,'0').replace(/0/g,'Ø')}</div><div class="t"><small>${e(x.c)}</small><b>${e(x.t)}</b><p>${e(BLURB[x.id]||x.lede||'')}</p><a href="#${x.id}">${x.img?'Read the research →':'Write-up coming soon →'}</a></div>`;act.classList.remove('fade')},cur<0?0:180);
+  $('dpos').textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');};
+ const onS=()=>{const b=tr.getBoundingClientRect(),h=tr.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-b.top/h));show(Math.min(n-1,Math.round(p*(n-1))))};
+ const go=i=>{const top=tr.getBoundingClientRect().top+scrollY;scrollTo({top:top+(tr.offsetHeight-innerHeight)*i/(n-1)+2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ const onC=ev=>{const t=ev.target.closest('.tk');if(t)go(+t.dataset.i)};
+ rot.addEventListener('click',onC);addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);
+ cur=-1;show(0);onS();
+ dialOff=()=>{removeEventListener('scroll',onS);removeEventListener('resize',onS)};
+}
 function route(){
  const id=location.hash.slice(1);const r=R.find(x=>x.id===id);
  $('app').innerHTML=r?detail(r):home();
+ initDial();
  document.title=r?r.t+' — Deetya Dharsha':'Deetya Dharsha — Building. Inventing. Understanding.';
  if(r)scrollTo(0,0);else if(id){const t=document.getElementById(id);t?t.scrollIntoView():scrollTo(0,0)}
 }
