@@ -173,6 +173,9 @@ details summary{cursor:pointer;font-weight:600}
 .tf b{font-size:15px;font-weight:700}.tf em{font-style:normal;font-size:12.5px;color:var(--grey);width:100%}
 .tf .g1,.tf .g2{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px}.tf .g1{background:#f7bfd0;color:#2a2a2a}.tf .g2{background:#fff;color:#555}
 @media(max-width:700px){.tgal{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.tgal{grid-template-columns:minmax(0,1fr)}}
+.mtop{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;max-width:880px;margin:-8px auto 26px;text-align:left}.mtop p{margin:0;max-width:52ch}
+.rows.mx>div{align-items:flex-start;flex-wrap:nowrap}.rows.mx .ml{display:flex;flex-direction:column;gap:2px;border:0;padding:0;justify-content:flex-start}.mx .ml span{font-size:13px}.mx .ml p{margin:4px 0 0;font-size:13px;color:var(--grey)}.mx .ml p.hm{color:#c45f80;font-weight:600}.mx em{font-style:normal;font-size:12.5px;color:var(--soft);white-space:nowrap;padding-top:2px}
+.mh{font-size:14px;color:var(--grey);font-weight:600;margin:28px 0 10px 6px;text-align:left}.mg{text-align:left}.mg .tf{background:var(--white)}
 .sx{position:absolute;top:16px;right:22px;width:44px;height:44px;border-radius:50%;border:1.5px solid #2a2a2a;background:#fff;font-size:24px;line-height:1;cursor:pointer}
 .sx:hover{background:#f7bfd0}
 .sdlg[open] .sbox{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
@@ -228,6 +231,15 @@ const W=[
  ['https://deetyadharsha.substack.com/p/new-year-new-beginnings-january-newletter','s-jan.jpg','January 2026: new year, new beginnings','Substack']];
 const ST=[['the-day-the-clock-refused-me','story2.jpg','The Day the Clock Refused Me'],['hogarts-whispering-watch','story3.jpg','Hogarts Whispering Watch'],['the-broken-watch','story4.jpg','The Broken Watch'],['the-3-clocks','story5.jpg','The 3 Clocks'],['the-jackal-and-the-dog','story6.jpg','The Jackal and the Dog'],['miras-echo','story7.jpg','Miras Echo'],['the-willow-tree','story8.jpg','The Willow Tree']];
 
+const MUN=[
+ ['DESH MUN','Rapporteur','','May 2025',''],
+ ['International Model UN Conference on Youth Empowerment','Attendee','','Feb 2025',''],
+ ['GOMUN II · Global Online MUN','Delegate · UNSC','Netherlands','Jan 2025','Honorable Mention. Excelled in policy-making, diplomacy and strategic alliances.'],
+ ['Agastya MUN','Delegate · ILO','United Kingdom','Jan 2025',''],
+ ['SIMUN Chapter 5','Delegate · UNHRC','Sri Lanka','2023–24','Built alliances and formulated policies effectively.'],
+ ['SIMUN Chapter 4','Delegate · UNDP','Japan','2022–23','Drafted and negotiated resolutions on key international issues.']];
+const UNC=[['Introduction to Sustainable Development in Practice','UNITAR · Poverty-Environment Action','Jan 25, 2025'],['Mastering International Climate Negotiations: All You Need to Know','UN CC:Learn · UAE Consensus','Jan 26, 2025'],['Advancing Sustainable Development in Practice','UNITAR · Poverty-Environment Action','Jan 27, 2025'],['National Implementation of the Paris Agreement','UN CC:Learn','Jan 28, 2025']];
+const MUNPICS=[['gomun-honorable-mention','Honorable Mention · UNSC','GOMUN II · Jan 2025'],['gomun-participation','Delegate certificate','GOMUN II · Jan 2025'],['unitar-intro-sustainable-dev','Intro to Sustainable Development in Practice','UNITAR · Jan 2025'],['unccl-climate-negotiations','Mastering International Climate Negotiations','UN CC:Learn · Jan 2025'],['unccl-climate-negotiations-outline','Course outline: climate negotiations','UN CC:Learn'],['unitar-advancing-sustainable-dev','Advancing Sustainable Development in Practice','UNITAR · Jan 2025'],['unccl-paris-agreement','National Implementation of the Paris Agreement','UN CC:Learn · Jan 2025']];
 const TRK={state:[['state-2.jpg','200 m','First place'],['state-1.jpg','100 m','Second place'],['state-3.jpg','Long jump','Second place']],
 school:[['school-1.jpg','100 m','First place','Aug 2024 · Grade XI'],['school-8.jpg','Hurdles','Second place','Mar 2022 · Grade VIII'],['school-9.jpg','Relay','Second place','Mar 2022 · Grade VIII'],['school-6.jpg','Hurdles','Second place','Aug 2019 · Grade VI'],['school-7.jpg','4 × 100 m relay','First place','Aug 2019 · Grade VI'],['school-4.jpg','150 m','First place','Dec 2018 · Grade V'],['school-5.jpg','Relay','First place','Dec 2018 · Grade V'],['school-2.jpg','150 m','First place','Oct 2017 · Grade IV'],['school-3.jpg','Relay','First place','Oct 2017 · Grade IV']]};
 const BX=[
@@ -273,9 +285,16 @@ function home(){return `
   </div></div></div>
 </div>
 
+
+ <div class="blk" id="mun"><h2>UN &amp; Model UN</h2><div class="div"><span class="tagp">UN / MUNs</span></div>
+  <div class="mtop"><p class="g">Six conferences as a delegate, rapporteur and attendee, a place on the Eloquent MUN secretariat, and four UN e-learning courses on sustainable development and climate negotiations.</p><a class="pill dk" href="docs/Deetya-Dharsha-MUN-CV.pdf" target="_blank" rel="noopener">Download my CV (PDF) ↓</a></div>
+  <div class="two" style="text-align:left"><div><h3>MUN experience</h3><div class="rows mx">${MUN.map(m=>`<div><div class="ml"><b>${e(m[0])}</b><span>${e(m[1])}${m[2]?' · '+e(m[2]):''}</span>${m[4]?`<p${m[4].startsWith('Honorable')?' class="hm"':''}>${e(m[4])}</p>`:''}</div><em>${e(m[3])}</em></div>`).join('')}</div></div>
+  <div><h3>Positions</h3><div class="rows mx"><div><div class="ml"><b>Eloquent MUN</b><span>Secretariat · design department</span></div><em>Current</em></div></div>
+  <h3 style="margin-top:18px">UN courses</h3><div class="rows mx">${UNC.map(c=>`<div><div class="ml"><b>${e(c[0])}</b><span>${e(c[1])}</span></div><em>${e(c[2])}</em></div>`).join('')}</div></div></div>
+  <h3 class="mh">Certificates</h3><div class="tgal mg">${MUNPICS.map(x=>`<figure class="tf"><img src="images/mun/${x[0]}.jpg" alt="${e(x[1])} certificate" loading="lazy"><figcaption><b>${e(x[1])}</b><em>${e(x[2])}</em></figcaption></figure>`).join('')}</div></div>
  <div class="blk" id="voice"><h2>Voice &amp; impact</h2><div class="div"><span class="tagp">Podcast &amp; impact</span></div>
   <div class="two" style="text-align:left"><div><h3>On air</h3>${rows([['All India Radio','Radio']])}</div>
-  <div id="impact"><h3>Impact</h3>${rows([['The Pad Project','Ambassador 2025–26'],['United Nations',''],['Kuzhalosai','Community service'],['Exnora','Community service'],['Shore Guardians','Community service']])}</div></div></div>
+  <div id="impact"><h3>Impact</h3>${rows([['The Pad Project','Ambassador 2025–26'],['United Nations','UN / MUNs','#mun'],['Kuzhalosai','Community service'],['Exnora','Community service'],['Shore Guardians','Community service']])}</div></div></div>
 
  <div class="blk" id="awards"><h2>Recognition</h2><div class="div"><span class="tagp">Awards</span></div>
   <div class="two" style="text-align:left"><div><h3>Awards &amp; scholarships</h3>${rows([['CCIR STEM Scholarship','Top ~40% of admitted, 2024','#quantum-clock'],['CCIR Winter Symposium 2025','Presenter','#quantum-clock'],['British CREST Gold Award','','#quantum-clock'],['The Earth Prize','2026 entry','#algal-research'],['Blue Ocean Competition','']])}</div>
