@@ -176,6 +176,9 @@ details summary{cursor:pointer;font-weight:600}
 .mtop{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;max-width:880px;margin:-8px auto 26px;text-align:left}.mtop p{margin:0;max-width:52ch}
 .rows.mx>div{align-items:flex-start;flex-wrap:nowrap}.rows.mx .ml{display:flex;flex-direction:column;gap:2px;border:0;padding:0;justify-content:flex-start}.mx .ml span{font-size:13px}.mx .ml p{margin:4px 0 0;font-size:13px;color:var(--grey)}.mx .ml p.hm{color:#c45f80;font-weight:600}.mx em{font-style:normal;font-size:12.5px;color:var(--soft);white-space:nowrap;padding-top:2px}
 .mh{font-size:14px;color:var(--grey);font-weight:600;margin:28px 0 10px 6px;text-align:left}.mg{text-align:left}.mg .tf{background:var(--white)}
+.rows.aw a{align-items:center}.rows.aw i{font-style:normal;font-size:12px;font-weight:600;background:#f7bfd0;color:#2a2a2a;border-radius:999px;padding:3px 10px;margin-left:8px}
+.rows.aw a:hover i{background:#2a2a2a;color:#fff}
+.awimg{margin-top:22px;background:#efefed;border-radius:18px;padding:clamp(10px,2vw,18px);text-align:center}.awimg img{max-height:62vh;width:auto;max-width:100%;margin:0 auto;border-radius:10px;box-shadow:0 10px 26px -14px rgba(0,0,0,.35)}
 .sx{position:absolute;top:16px;right:22px;width:44px;height:44px;border-radius:50%;border:1.5px solid #2a2a2a;background:#fff;font-size:24px;line-height:1;cursor:pointer}
 .sx:hover{background:#f7bfd0}
 .sdlg[open] .sbox{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
@@ -231,6 +234,13 @@ const W=[
  ['https://deetyadharsha.substack.com/p/new-year-new-beginnings-january-newletter','s-jan.jpg','January 2026: new year, new beginnings','Substack']];
 const ST=[['the-day-the-clock-refused-me','story2.jpg','The Day the Clock Refused Me'],['hogarts-whispering-watch','story3.jpg','Hogarts Whispering Watch'],['the-broken-watch','story4.jpg','The Broken Watch'],['the-3-clocks','story5.jpg','The 3 Clocks'],['the-jackal-and-the-dog','story6.jpg','The Jackal and the Dog'],['miras-echo','story7.jpg','Miras Echo'],['the-willow-tree','story8.jpg','The Willow Tree']];
 
+const AW=[
+ {t:'CCIR STEM Scholarship',s:'Summer 2024',img:'ccir-scholarship-letter',k:'Scholarship · Cambridge Centre for International Research',d:'I was admitted to CCIR’s Cambridge Future Scholar Programme for Dr Damián Pitalúa-García’s research course, Quantum Physics: Information, Foundations and Gravity (Centre for Quantum Information and Foundations, DAMTP, University of Cambridge). I was also awarded the CCIR STEM Scholarship, which only about the top 40% of admitted applicants received in the Summer 2024 round.',l:['#quantum-clock','See the research']},
+ {t:'CCIR Winter Symposium 2025',s:'Presenter',img:'ccir-winter-symposium',k:'Symposium · 6 December 2025',d:'I presented my research on atomic clocks and gravitational redshift, virtually, at the CCIR Student Research Winter Symposium 2025, hosted by the Cambridge Centre for International Research.',l:['#quantum-clock','See the research']},
+ {t:'British CREST Gold Award',s:'Sept 2025',img:'crest-gold',k:'Award · British Science Association',d:'CREST Gold Award from the British Science Association for my project “Using Atomic Clock Frequency Shifts to Detect Gravitational Redshift”, awarded on 6 September 2025.',l:['#quantum-clock','See the research']},
+ {t:'MOES National Seminar',s:'June 2025',img:'moes-sbpcar-2025',k:'National seminar · 11–12 June 2025',d:'I presented at the Ministry of Earth Sciences–sponsored National Seminar “Sustainable Blue Planet: Conservation, Augmentation and Remediation (SBPCAR 2025)”, organised by the Centre for Ocean Research, Sathyabama Institute of Science and Technology, Chennai.',l:['#algal-research','See the research']},
+ {t:'The Earth Prize',s:'2026 entry',k:'Sustainability competition',d:'I submitted my algal biosorption research, which compares algal species for removing heavy metal ions from contaminated water, to The Earth Prize 2026 as a sustainability project.',l:['#algal-research','See the research']},
+ {t:'Blue Ocean Competition',s:'Feb 2026',img:'blue-ocean',k:'Student entrepreneurship · 8 February 2026',d:'I completed the Blue Ocean Student Entrepreneurs Mini-Course, which teaches the basics of Blue Ocean Strategy and how to develop a pitch for the Blue Ocean Student Entrepreneur Competition, a virtual pitch competition for high school students.'}];
 const MUN=[
  ['DESH MUN','Rapporteur','','May 2025',''],
  ['International Model UN Conference on Youth Empowerment','Attendee','','Feb 2025',''],
@@ -297,7 +307,7 @@ function home(){return `
   <div id="impact"><h3>Impact</h3>${rows([['The Pad Project','Ambassador 2025–26'],['United Nations','UN / MUNs','#mun'],['Kuzhalosai','Community service'],['Exnora','Community service'],['Shore Guardians','Community service']])}</div></div></div>
 
  <div class="blk" id="awards"><h2>Recognition</h2><div class="div"><span class="tagp">Awards</span></div>
-  <div class="two" style="text-align:left"><div><h3>Awards &amp; scholarships</h3>${rows([['CCIR STEM Scholarship','Top ~40% of admitted, 2024','#quantum-clock'],['CCIR Winter Symposium 2025','Presenter','#quantum-clock'],['British CREST Gold Award','','#quantum-clock'],['The Earth Prize','2026 entry','#algal-research'],['Blue Ocean Competition','']])}</div>
+  <div class="two" style="text-align:left"><div><h3>Awards &amp; scholarships</h3><div class="rows aw">${AW.map((x,i)=>`<a href="#award" data-open="aw${i}"><b>${e(x.t)}</b><span>${e(x.s)} <i>View</i></span></a>`).join('')}</div></div>
   <div><h3>Essay competitions</h3>${rows([['Harvard Crimson',''],['John Locke Institute',''],['Queen’s Commonwealth','']])}</div></div></div>
 
  <div class="blk bx" id="beyond"><p class="bk">When I’m not researching</p><h2 class="bt">Beyond class</h2>
@@ -361,6 +371,7 @@ document.addEventListener('click',ev=>{
  const o=ev.target.closest('[data-open]');
  if(o){ev.preventDefault();const k=o.dataset.open,d=$('sdlg');
   if(k==='stories'){$('sbn').textContent='6';$('sbody').innerHTML=`<small>RobinAge · 7 stories</small><h2 id="sdt">Stories</h2><p class="g">When I was 7 in the US, my mom had me write reflections on the books I read. I kept the habit and began writing my own stories.</p><div class="cards">${ST.map(s=>card('https://www.robinage.com/'+s[0]+'/',s[1],s[2],'RobinAge',1)).join('')}</div>`}
+  if(k.startsWith('aw')){const x=AW[+k.slice(2)];$('sbn').textContent='★';$('sbody').innerHTML=`<small>${e(x.k)}</small><h2 id="sdt" style="font-size:clamp(30px,5vw,48px)">${e(x.t)}</h2><p class="g" style="max-width:62ch">${e(x.d)}</p>${x.l?`<a class="pill dk" href="${x.l[0]}" data-close>${e(x.l[1])} →</a>`:''}${x.img?`<div class="awimg"><img src="images/awards/${x.img}.jpg" alt="${e(x.t)} certificate"></div>`:''}`}
   if(k==='track'){$('sbn').textContent='1';const fig=(f,t,p,m)=>`<figure class="tf"><img src="images/track/${f}" alt="${e(t)} certificate, ${e(p)}" loading="lazy"><figcaption><b>${e(t)}</b><span class="${p.startsWith('First')?'g1':'g2'}">${e(p)}</span><em>${e(m)}</em></figcaption></figure>`;
   $('sbody').innerHTML=`<small>State level</small><h2 id="sdt">Track &amp; field</h2><p class="g">At the 2024 Tamil Nadu State Level Athletic Championship I won <b style="color:var(--ink)">first place in the 200 m</b> and <b style="color:var(--ink)">second place in the 100 m and long jump</b>. At school I’ve placed in sprints, relays and hurdles since 2017.</p>
   <div class="tmed"><figure class="tf"><img src="images/track/medals-state.jpg" alt="Three Tamil Nadu State Level Athletic Championship medals: silver, bronze-gold and silver" loading="lazy"><figcaption><b>State championship medals</b><em>Tamil Nadu, 2024</em></figcaption></figure><figure class="tf"><img src="images/track/medals-all.jpg" alt="All of Deetya's track medals laid out together" loading="lazy"><figcaption><b>All my track medals</b><em>School and state</em></figcaption></figure></div>
@@ -369,7 +380,7 @@ document.addEventListener('click',ev=>{
   <p class="tnote">Personal details on the state certificates are blurred.</p>`}
   if(k==='theatre'){$('sbn').textContent='4';$('sbody').innerHTML=`<small>On stage</small><h2 id="sdt">Theatre</h2><p class="g">I’ve taken the Trinity College London Speech &amp; Drama exams, earning a <b style="color:var(--ink)">Distinction</b> at Grade 5 and a <b style="color:var(--ink)">Merit</b> at Grade 6.</p><div class="tgrid">${[['Grade 5','February 2024','91/100 · Distinction','trinity-speech-drama-2024.jpg'],['Grade 6','February 2025','76/100 · Merit','trinity-speech-drama-2025.jpg']].map(g=>`<div class="tdoc"><small>${g[1]}</small><h3>${g[0]}</h3><p>${g[2]}</p><img src="images/${g[3]}" alt="Trinity Speech and Drama ${g[1]} results with Deetya Dharsha's row highlighted: ${g[0]}, ${g[2]}. Other candidates are blurred."></div>`).join('')}</div><p class="tnote">Other candidates’ details are blurred for their privacy.</p>`}
   d.showModal();return}
- if(ev.target.id==='sx'||ev.target.id==='sdlg')$('sdlg').close();
+ if(ev.target.id==='sx'||ev.target.id==='sdlg'||ev.target.closest('[data-close]'))$('sdlg').close();
 });
 function route(){
  const id=location.hash.slice(1);const r=R.find(x=>x.id===id&&!x.art);
