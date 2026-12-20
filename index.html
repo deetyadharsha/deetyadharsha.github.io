@@ -163,6 +163,7 @@ details summary{cursor:pointer;font-weight:600}
 .sbox h2{font-size:clamp(38px,6vw,64px);font-weight:700;letter-spacing:-.04em;margin:2px 0 8px}
 .sbox p{margin:0 0 22px;max-width:60ch}
 .sbox .cards a{background:#efefed}
+.tdoc{background:#efefed;border-radius:18px;padding:clamp(10px,2vw,18px);max-width:620px}.tdoc img{width:100%;border-radius:10px;box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}.tdoc span{display:block;font-size:12.5px;color:var(--grey);margin-top:10px}
 .sx{position:absolute;top:16px;right:22px;width:44px;height:44px;border-radius:50%;border:1.5px solid #2a2a2a;background:#fff;font-size:24px;line-height:1;cursor:pointer}
 .sx:hover{background:#f7bfd0}
 .sdlg[open] .sbox{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
@@ -170,9 +171,7 @@ details summary{cursor:pointer;font-weight:600}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.3s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
-<dialog class="sdlg" id="sdlg" aria-labelledby="sdt"><span class="bn sbn">6</span><div class="sbox"><button class="sx" id="sx" aria-label="Close stories">×</button>
- <small>RobinAge · 7 stories</small><h2 id="sdt">Stories</h2><p class="g">When I was 7 in the US, my mom had me write reflections on the books I read. I kept the habit and began writing my own stories.</p>
- <div class="cards" id="sgrid"></div></div></dialog>
+<dialog class="sdlg" id="sdlg" aria-labelledby="sdt"><span class="bn sbn" id="sbn">6</span><div class="sbox"><button class="sx" id="sx" aria-label="Close">×</button><div id="sbody"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -224,9 +223,9 @@ const BX=[
  {t:'Track & field',s:'State level',x:3,y:2,r:-12},
  {t:'Bharatanatyam',s:'Classical dance',x:56,y:8,r:-9},
  {t:'Basketball',s:'Interschool',x:24,y:33,r:9},
- {t:'Theatre',s:'On stage',x:2,y:60,r:-10},
+ {t:'Theatre',s:'On stage',x:2,y:60,r:-10,href:'#theatre',open:'theatre'},
  {t:'School',s:'In and out of class',x:62,y:56,r:-8},
- {t:'Stories',s:'RobinAge · 7 stories',x:30,y:80,r:5,href:'#stories',open:1}];
+ {t:'Stories',s:'RobinAge · 7 stories',x:30,y:80,r:5,href:'#stories',open:'stories'}];
 const BLINKS=[[0,1],[1,2],[2,4],[2,3],[3,5],[1,4]];
 const icon={
  research:'<svg viewBox="0 0 32 32"><path d="M12 4h8M14 4v8l-7 13a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-7-13V4"/><path d="M10 20h12"/></svg>',
@@ -273,7 +272,7 @@ function home(){return `
 
  <div class="blk bx" id="beyond"><p class="bk">When I’m not researching</p><h2 class="bt">Beyond class</h2>
   <div class="board" id="board"><svg class="blines" id="blines" aria-hidden="true"></svg>
-  ${BX.map((b,i)=>`<${b.href?'a href="'+b.href+'"'+(b.open?' data-open="stories"':''):'div'} class="bc" style="--x:${b.x}%;--y:${b.y}%;--r:${b.r}deg" data-i="${i}"><span class="bn">${i+1}</span><small>${e(b.s)}</small><b>${e(b.t)}</b></${b.href?'a':'div'}>`).join('')}</div>
+  ${BX.map((b,i)=>`<${b.href?'a href="'+b.href+'"'+(b.open?' data-open="'+b.open+'"':''):'div'} class="bc" style="--x:${b.x}%;--y:${b.y}%;--r:${b.r}deg" data-i="${i}"><span class="bn">${i+1}</span><small>${e(b.s)}</small><b>${e(b.t)}</b></${b.href?'a':'div'}>`).join('')}</div>
   <a class="bfoot" href="#stories" data-open="stories">Sport, dance, stage &amp; stories <span>→</span></a>
 </div>
  <div style="height:clamp(40px,6vw,70px)"></div>
@@ -329,8 +328,11 @@ function initBoard(){
 }
 
 document.addEventListener('click',ev=>{
- const o=ev.target.closest('[data-open="stories"]');
- if(o){ev.preventDefault();const d=$('sdlg');$('sgrid').innerHTML=ST.map(s=>card('https://www.robinage.com/'+s[0]+'/',s[1],s[2],'RobinAge',1)).join('');d.showModal();return}
+ const o=ev.target.closest('[data-open]');
+ if(o){ev.preventDefault();const k=o.dataset.open,d=$('sdlg');
+  if(k==='stories'){$('sbn').textContent='6';$('sbody').innerHTML=`<small>RobinAge · 7 stories</small><h2 id="sdt">Stories</h2><p class="g">When I was 7 in the US, my mom had me write reflections on the books I read. I kept the habit and began writing my own stories.</p><div class="cards">${ST.map(s=>card('https://www.robinage.com/'+s[0]+'/',s[1],s[2],'RobinAge',1)).join('')}</div>`}
+  if(k==='theatre'){$('sbn').textContent='4';$('sbody').innerHTML=`<small>On stage</small><h2 id="sdt">Theatre</h2><p class="g">In February 2025 I took the Trinity College London Speech &amp; Drama exam at Grade 6 and earned a <b style="color:var(--ink)">Merit (76/100)</b>.</p><div class="tdoc"><img src="images/trinity-speech-drama-2025.jpg" alt="Trinity Speech and Drama February 2025 results, with Deetya Dharsha's row highlighted: Grade 6, 76 out of 100, Merit. Other candidates are blurred."><span>Trinity Speech &amp; Drama results, February 2025. Other candidates’ details are blurred for their privacy.</span></div>`}
+  d.showModal();return}
  if(ev.target.id==='sx'||ev.target.id==='sdlg')$('sdlg').close();
 });
 function route(){
