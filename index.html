@@ -163,7 +163,7 @@ details summary{cursor:pointer;font-weight:600}
 .sbox h2{font-size:clamp(38px,6vw,64px);font-weight:700;letter-spacing:-.04em;margin:2px 0 8px}
 .sbox p{margin:0 0 22px;max-width:60ch}
 .sbox .cards a{background:#efefed}
-.tdoc{background:#efefed;border-radius:18px;padding:clamp(10px,2vw,18px);max-width:620px}.tdoc img{width:100%;border-radius:10px;box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}.tdoc span{display:block;font-size:12.5px;color:var(--grey);margin-top:10px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:640px){.tgrid{grid-template-columns:minmax(0,1fr)}}.tdoc{background:#efefed;border-radius:18px;padding:clamp(12px,2vw,18px)}.tdoc small{font-size:12.5px;font-weight:600;color:#e889a6}.tdoc h3{font-size:24px;font-weight:700;margin:2px 0}.tdoc p{margin:0 0 12px;font-weight:600}.tnote{font-size:12.5px;color:var(--grey);margin:12px 0 0}.tdoc img{width:100%;border-radius:10px;box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}.tdoc span{display:block;font-size:12.5px;color:var(--grey);margin-top:10px}
 .sx{position:absolute;top:16px;right:22px;width:44px;height:44px;border-radius:50%;border:1.5px solid #2a2a2a;background:#fff;font-size:24px;line-height:1;cursor:pointer}
 .sx:hover{background:#f7bfd0}
 .sdlg[open] .sbox{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
@@ -331,7 +331,7 @@ document.addEventListener('click',ev=>{
  const o=ev.target.closest('[data-open]');
  if(o){ev.preventDefault();const k=o.dataset.open,d=$('sdlg');
   if(k==='stories'){$('sbn').textContent='6';$('sbody').innerHTML=`<small>RobinAge · 7 stories</small><h2 id="sdt">Stories</h2><p class="g">When I was 7 in the US, my mom had me write reflections on the books I read. I kept the habit and began writing my own stories.</p><div class="cards">${ST.map(s=>card('https://www.robinage.com/'+s[0]+'/',s[1],s[2],'RobinAge',1)).join('')}</div>`}
-  if(k==='theatre'){$('sbn').textContent='4';$('sbody').innerHTML=`<small>On stage</small><h2 id="sdt">Theatre</h2><p class="g">In February 2025 I took the Trinity College London Speech &amp; Drama exam at Grade 6 and earned a <b style="color:var(--ink)">Merit (76/100)</b>.</p><div class="tdoc"><img src="images/trinity-speech-drama-2025.jpg" alt="Trinity Speech and Drama February 2025 results, with Deetya Dharsha's row highlighted: Grade 6, 76 out of 100, Merit. Other candidates are blurred."><span>Trinity Speech &amp; Drama results, February 2025. Other candidates’ details are blurred for their privacy.</span></div>`}
+  if(k==='theatre'){$('sbn').textContent='4';$('sbody').innerHTML=`<small>On stage</small><h2 id="sdt">Theatre</h2><p class="g">I’ve taken the Trinity College London Speech &amp; Drama exams, earning a <b style="color:var(--ink)">Distinction</b> at Grade 5 and a <b style="color:var(--ink)">Merit</b> at Grade 6.</p><div class="tgrid">${[['Grade 5','February 2024','91/100 · Distinction','trinity-speech-drama-2024.jpg'],['Grade 6','February 2025','76/100 · Merit','trinity-speech-drama-2025.jpg']].map(g=>`<div class="tdoc"><small>${g[1]}</small><h3>${g[0]}</h3><p>${g[2]}</p><img src="images/${g[3]}" alt="Trinity Speech and Drama ${g[1]} results with Deetya Dharsha's row highlighted: ${g[0]}, ${g[2]}. Other candidates are blurred."></div>`).join('')}</div><p class="tnote">Other candidates’ details are blurred for their privacy.</p>`}
   d.showModal();return}
  if(ev.target.id==='sx'||ev.target.id==='sdlg')$('sdlg').close();
 });
