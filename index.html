@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deetya Dharsha — Building. Inventing. Understanding.</title>
+<meta name="description" content="Deetya Dharsha: student researcher, writer and podcaster. Research in quantum physics, sustainability and astronomy; essays, stories and podcasts.">
+<meta property="og:title" content="Deetya Dharsha">
+<meta property="og:description" content="Building. Inventing. Understanding. Research, writing and podcasts.">
+<meta property="og:image" content="images/portrait.jpg">
+<link rel="icon" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--out:#dcdcd9;--card:#efefed;--white:#fbfbfa;--ink:#1c1c1c;--grey:#6f6f6c;--soft:#9a9a96;--line:#e2e2df}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--out);color:var(--ink);font:15px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.g{color:var(--grey)}
+.shell{max-width:1080px;margin:clamp(12px,4vw,48px) auto;padding:0 clamp(10px,2vw,16px)}
+.panel{border-radius:clamp(28px,4vw,48px);padding:clamp(22px,4vw,48px)}
+.p1{background:var(--card);position:relative;z-index:3;box-shadow:0 30px 40px -30px rgba(0,0,0,.18)}
+.p2{background:var(--white);margin-top:-48px;padding-top:calc(48px + clamp(28px,4vw,48px));position:relative;z-index:2;box-shadow:0 30px 40px -30px rgba(0,0,0,.14)}
+.p3{background:var(--card);margin-top:-48px;padding-top:calc(48px + clamp(40px,6vw,80px));position:relative;z-index:1}
+.p4{background:var(--white);margin-top:24px;box-shadow:0 20px 50px -30px rgba(0,0,0,.18)}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 18px;border-radius:999px;background:#fff;border:0;font:600 13px Manrope,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.06);transition:transform .2s}
+.pill:hover{transform:translateY(-1px)}
+.pill.dk{background:var(--ink);color:#fff;min-height:44px;padding:0 24px}
+.pill:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tagp{display:inline-block;background:#fff;border-radius:999px;padding:5px 16px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.06);transform:rotate(-4deg)}
+.slinks{display:flex;gap:8px;font-size:13px;font-weight:500}
+.slinks a{text-decoration:none}.slinks a:hover{text-decoration:underline}
+.slinks span{color:var(--soft)}
+.c{text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="shell" id="app"></div>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.top .l{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;font-weight:500}
+.hero{padding:clamp(48px,8vw,90px) 0 clamp(24px,4vw,40px)}
+.av{position:relative;display:inline-block;margin-bottom:26px}
+.av img{width:clamp(84px,10vw,108px);height:clamp(84px,10vw,108px);border-radius:50%;object-fit:cover;object-position:50% 18%;border:4px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.av .tagp{position:absolute;left:72%;top:16%;white-space:nowrap}
+.hero h1{font-size:clamp(32px,5.4vw,56px);max-width:15ch;margin:0 auto 30px}
+.logos{display:flex;flex-wrap:wrap;justify-content:space-around;gap:18px 28px;align-items:center}
+.logos span{font-weight:700;font-size:clamp(14px,1.6vw,18px);letter-spacing:-.02em;color:#2a2a2a;white-space:nowrap}
+.logos span:nth-child(2n){font-weight:500;font-style:italic}
+.logos span:nth-child(3n){letter-spacing:.08em;font-size:clamp(12px,1.3vw,14px);text-transform:uppercase}
+.sec h2{font-size:clamp(20px,2.6vw,28px);max-width:26ch;margin:0 auto}
+.div{position:relative;border-top:1px solid var(--line);margin:34px auto 38px;max-width:780px}
+.div .tagp{position:absolute;left:50%;top:0;transform:translate(-50%,-50%) rotate(-4deg)}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;max-width:820px;margin:0 auto;text-align:left}
+.svc a{text-decoration:none;display:block}
+.svc svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:12px}
+.svc h3{font-size:15px;margin-bottom:6px}
+.svc p{margin:0;font-size:13.5px;color:var(--grey)}
+.svc a:hover h3{text-decoration:underline}
+@media(max-width:760px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.blk{max-width:880px;margin:clamp(56px,8vw,90px) auto 0}
+.blk>h2{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cards a{text-decoration:none;background:var(--white);border-radius:22px;padding:10px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.04);transition:transform .25s,box-shadow .25s}
+.cards a:hover{transform:translateY(-4px);box-shadow:0 14px 30px -14px rgba(0,0,0,.25)}
+.cards .im{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#e7e7e4}
+.cards .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
+.cards .im.ph{display:grid;place-items:center;padding:18px;text-align:center;font-weight:600;color:var(--grey);font-size:14px}
+.cards .tx{padding:12px 8px 8px}
+.cards small{font-size:12px;color:var(--soft);font-weight:600}
+.cards h3{font-size:15px;margin-top:2px;line-height:1.35}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cards{grid-template-columns:minmax(0,1fr)}}
+.rows{background:var(--white);border-radius:22px;padding:6px 22px}
+.rows a,.rows div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;flex-wrap:wrap}
+.rows>:last-child{border:0}
+.rows b{font-weight:600}.rows span{color:var(--grey);font-size:13.5px}
+.rows a:hover b{text-decoration:underline}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.two h3{font-size:14px;color:var(--grey);font-weight:600;margin:0 0 10px 6px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips .pill{cursor:default}
+.cta{padding:clamp(48px,8vw,90px) 0 clamp(36px,6vw,64px)}
+.cta .ic{width:64px;height:64px;border-radius:50%;background:var(--card);display:grid;place-items:center;margin:0 auto 22px}
+.cta .ic svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.cta h2{font-size:clamp(30px,4.6vw,48px);max-width:14ch;margin:0 auto 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;font-size:12.5px;color:var(--grey)}
+/* detail */
+.back{font-size:13px;font-weight:600;text-decoration:none;color:var(--grey)}.back:hover{color:var(--ink)}
+.dh{padding:clamp(36px,6vw,64px) 0 10px}
+.dh small{font-size:13px;font-weight:600;color:var(--soft)}
+.dh h1{font-size:clamp(30px,5vw,50px);max-width:20ch;margin:10px auto 18px}
+.dh p{max-width:60ch;margin:0 auto;color:var(--grey);font-size:16.5px}
+.ds{max-width:760px;margin:36px auto 0}
+.ds h3{font-size:13px;color:var(--soft);margin:0 0 10px 6px;font-weight:600}
+.ds .box{background:var(--white);border-radius:22px;padding:20px 22px}
+.ds .box p{margin:0 0 10px;color:#333}.ds .box p:last-child{margin:0}
+.ds ol{margin:0;padding-left:20px}.ds li{padding:4px 0}
+details summary{cursor:pointer;font-weight:600}
+.lnk{display:flex;justify-content:space-between;gap:14px;text-decoration:none;font-weight:600;padding:4px 0}
+.lnk span{color:var(--grey);font-weight:500;white-space:nowrap}.lnk:hover{text-decoration:underline}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gal figure{margin:0}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#fff}
+.gal.ct img{aspect-ratio:4/3;object-fit:contain}
+.gal figcaption{font-size:12.5px;color:var(--grey);margin-top:5px}
+.nt h4{margin:16px 0 6px;font-size:15px}.nt h4:first-child{margin-top:0}
+.nt img{max-width:380px;width:100%;border-radius:12px;margin:8px 0 6px}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EMAIL='ddeetya31@gmail.com';
+const SOC=[['LinkedIn','https://www.linkedin.com/in/deetya-s-0a94403a4'],['YouTube','https://www.youtube.com/@DeetyaD-z6q'],['Instagram','https://www.instagram.com/deetya_318']];
+const soc=()=>`<div class="slinks">${SOC.map((s,i)=>`${i?'<span>/</span>':''}<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join('')}</div>`;
+
+const R=[
+ {id:'quantum-clock',t:'Quantum Clock',c:'Physics',img:'ccir-scholar.jpg',
+  lede:'Mathematical modelling of an atomic clock to understand how shifts in frequencies can detect gravitational redshift.',
+  sub:'Submitted as a part of the Cambridge Centre for International Research (CCIR) Future Scholars Programme.',
+  ach:['STEM Scholar','CCIR Winter Symposium Presenter','CCIR Spotlight for research interview','British CREST Gold Awardee'],
+  abs:'Atomic clocks have become a great area of interest in experimental physics because they can measure time much more accurately than regular clocks. This paper is theoretical and focuses on how atomic clocks work using the idea of quantum superposition. It explains how atoms like cesium and rubidium are used because of their special energy levels, which are based on quantum numbers. These atoms switch between energy states, and this change is studied using the Schrödinger equation. The paper also talks about how the Ramsey method is used to improve accuracy by creating interference between atomic states. A main problem this paper looks at is how to measure time so precisely that even tiny changes in gravity, like those caused by gravitational wells, can be detected. It connects this to the Pound and Rebka experiment, which showed how gravity affects time. The research also shows how changes in the frequency of atoms can help detect gravitational redshift. Overall, this paper shows how atomic clocks, with the help of quantum physics, can lead to more accurate timekeeping and help in understanding big ideas in physics like gravity and spacetime.',
+  read:[['Abstract submission (pg 59): Mathematical Modelling of an Atomic Clock','https://assets.pubpub.org/81ogbup2/Book%20of%20Abstract%20Conference%20Proceedings-41767297790079.pdf','PDF ↗'],['CCIR Student Spotlight of the Cohort! (video)','https://www.youtube.com/watch?v=PkAwbD7b87w','YouTube ↗']],
+  video:'I was featured in the CCIR Student Spotlight video series by the Cambridge Centre for International Research, where I discuss gravitational redshift (a fundamental concept in general relativity) and share my experiences as a student in the Cambridge Future Scholar Programme. In the video, I explain the science behind gravitational redshift in an accessible way and reflect on what the programme meant for my academic growth and passion for theoretical physics.',
+  notes:[
+   ['STEM Scholarship: 40% of accepted cohort, about 15% total acceptance rate!','I was selected for the Cambridge Future Scholar Programme at the Centre for International Research (CCIR), University of Cambridge, where I joined the research course Quantum Physics: Information, Foundations and Gravity under the mentorship of Dr. Damián Pitalúa-García (Centre for Quantum Information and Foundations, Department of Applied Mathematics and Theoretical Physics, University of Cambridge).|As a recipient of the CCIR STEM Scholarship, awarded to a select group of high achieving students (top ~40% of admitted applicants in the Summer 2024 round), I engaged in advanced research exploring the foundational principles of quantum information and gravity along with Ms. Ruhi Shah, my teaching assistant at the University of Waterloo, Canada.|Under the guidance of these mentors I was able to successfully publish my research paper on gravitational redshift detections with quantum clocks.','ccir-letter.jpg'],
+   ['Cambridge Future Scholar, Class of 2024','I was certified as a Cambridge Future Scholar (Class of 2024) by the Cambridge Centre for International Research under the mentorship of Dr. Damián Pitalúa-García (University of Cambridge).','ccir-scholar.jpg'],
+   ['CCIR Winter Symposium 2025','I virtually presented my research at the CCIR Student Research Winter Symposium 2025, hosted by the Cambridge Centre for International Research on 6 December 2025.|This symposium brought together student researchers to showcase their academic work and engage in scholarly discussion. Presenting at this event allowed me to communicate complex concepts in quantum physics to a wider academic audience, strengthening both my research articulation and scientific confidence.','ccir-symposium.jpg']]},
+ {id:'algal-research',t:'Sustainability Algal Research',c:'Sustainability',img:'lab5.jpg',
+  lede:'Comparative study on different algal species for the removal of heavy metal ions through biosorption.',
+  ach:['Presented at the MOES symposium at the University of Sathyabama as the only high school student among PhD students','Submitted to the Earth Prize 2026 as a sustainability project'],
+  abs:'Ever since the Hadean Eon, water has been present and become a vital tool for the survival of living organisms. The human race is interdependent on organisms and water as a means to improve the overall health of the population. However, accelerated economic development and urbanization has led to a drastic increase in water pollution, reinforcing the possible health risks that could arise. With such rising issues, solutions to overcome contamination in the most sustainable ways have to be developed. Due to the impact of contaminated water on global food security as well as exploitation of underground water, the likely phenomenon of “absolute water scarcity” to be faced by 1.8 billion people in the world was declared by the FAO in 2025. As sustainable innovations emerge focusing on biotic entities in the equilibrium of ecosystems such as algae, the scope for green development may increase.',
+  read:[['Research paper: Comparative Study of Algal Species for Biosorption in Contaminated Water','https://drive.google.com/file/d/1W90kIZfFk480-GoaQsGq-bnS3OtRC_qJ/view?usp=sharing','PDF ↗']],
+  lab:[['lab2.jpg','Control groups'],['lab3.jpg','Conical flask rinsing'],['lab4.jpg','Experimental group 1'],['lab5.jpg','Experimental group 2'],['lab6.jpg','Complete algal choice options'],['lab7.jpg','Ferrous group'],['lab8.jpg','Ferrous + cobalt group']],labT:'MOES (Ministry of Earth Sciences) SIST symposium presentation: from the lab'},
+ {id:'asteroid-search',t:'IASC Astrometrica: Asteroid Search',c:'Astronomy',img:'iasc.jpg',
+  lede:'Through the International Astronomical Search Collaboration (IASC), a NASA-affiliated citizen science initiative, I analyzed real astronomical data to identify potential near-Earth objects (NEOs) and main-belt asteroids.',
+  sub:'Using Astrometrica software and telescope imagery from Pan-STARRS, I measured celestial coordinates, tracked object motion, and submitted verified observation reports to the Minor Planet Center (MPC). Working as part of the Umbra Explorers team alongside undergraduate students, I contributed to the global effort of monitoring and cataloguing minor planets. This experience strengthened my skills in data analysis, precision measurement, collaborative research, and scientific reporting while engaging directly with real-world astronomical discovery.',
+  ach:['Learned Astrometrica to analyze real-time telescope data from Pan-STARRS and measure celestial coordinates','Submitted multiple observation reports to the Minor Planet Center (MPC)','Worked in a team called Umbra Explorers alongside two undergraduate students'],
+  cert:[['iasc.jpg','Certificate from the International Astronomical Search Collaboration']]},
+ {id:'indigo-carmine',t:'Complexation Studies on Indigo Carmine',c:'Chemistry'},
+ {id:'skateboard-modelling',t:'Skateboard Mathematical Modelling',c:'Maths'},
+ {id:'gravity-carts',t:'Pulley Radius Effect on Gravity Carts',c:'Physics'},
+ {id:'citric-acid-chelation',t:'Chelation of Citric Acid with Iron in Green Leafy Foods',c:'Chemistry'}
+];
+const W=[
+ ['https://medium.com/@ddeetya31/what-if-your-bandage-could-sense-swelling-and-tighten-itself-smps-in-4d-printing-9e10bbaa6f77','m-bandage.jpg','What if your bandage could sense swelling and tighten itself?','Medium'],
+ ['https://medium.com/@ddeetya31/how-i-created-a-computational-framework-for-shape-memory-polymer-prediction-bede6c59dc92','m-smp.jpg','A computational framework for shape memory polymer prediction','Medium'],
+ ['https://medium.com/@ddeetya31/when-reefs-lose-70-of-their-coral-cover-could-bioprinted-skeletons-help-them-rise-again-6c077f033706','m-coral.jpg','Could bioprinted skeletons help coral reefs rise again?','Medium'],
+ ['https://deetyadharsha.substack.com/p/october-and-november-newletter','s-octnov.jpg','October + November 2025','Substack'],
+ ['https://deetyadharsha.substack.com/p/new-year-new-beginnings-january-newletter','s-jan.jpg','January 2026: new year, new beginnings','Substack']];
+const ST=[['the-day-the-clock-refused-me','story2.jpg','The Day the Clock Refused Me'],['hogarts-whispering-watch','story3.jpg','Hogarts Whispering Watch'],['the-broken-watch','story4.jpg','The Broken Watch'],['the-3-clocks','story5.jpg','The 3 Clocks'],['the-jackal-and-the-dog','story6.jpg','The Jackal and the Dog'],['miras-echo','story7.jpg','Miras Echo'],['the-willow-tree','story8.jpg','The Willow Tree']];
+
+const icon={
+ research:'<svg viewBox="0 0 32 32"><path d="M12 4h8M14 4v8l-7 13a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-7-13V4"/><path d="M10 20h12"/></svg>',
+ writing:'<svg viewBox="0 0 32 32"><path d="M6 26l4-1 15-15-3-3L7 22l-1 4z"/><path d="M19 10l3 3M6 29h20"/></svg>',
+ podcast:'<svg viewBox="0 0 32 32"><rect x="12" y="3" width="8" height="15" rx="4"/><path d="M7 15a9 9 0 0 0 18 0M16 24v5M11 29h10"/></svg>',
+ impact:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24"/></svg>'};
+
+const card=(href,img,t,m,ext)=>`<a href="${href}"${ext?' target="_blank" rel="noopener"':''}><div class="im${img?'':' ph'}">${img?`<img src="images/${img}" alt="" loading="lazy">`:e(t)}</div><div class="tx"><small>${e(m)}</small><h3>${e(t)}${ext?' ↗':''}</h3></div></a>`;
+const rows=a=>`<div class="rows">${a.map(x=>x[2]?`<a href="${x[2]}"><b>${e(x[0])}</b><span>${e(x[1])} →</span></a>`:`<div><b>${e(x[0])}</b><span>${e(x[1])}</span></div>`).join('')}</div>`;
+const topbar=()=>`<div class="top"><div class="l"><span>${EMAIL}</span><button class="pill" id="cp">Copy</button><a class="pill" href="https://deetyadharsha.substack.com" target="_blank" rel="noopener">Substack</a></div>${soc()}</div>`;
+const cta=()=>`<section class="panel p4 c" id="contact"><div class="cta"><div class="ic"><svg viewBox="0 0 40 40"><path d="M4 22l7-7 6 2 5-4 6 1 8 8M11 15l-5 9M29 12l7 11M12 24l4 4 4-1 4 3 4-2-8-9-6 4"/></svg></div><h2>Let’s build something together</h2><div class="btns"><a class="pill dk" href="mailto:${EMAIL}">✉&nbsp; Email me</a><a class="pill" href="https://www.instagram.com/deetya_318" target="_blank" rel="noopener">Instagram</a><a class="pill" href="https://www.linkedin.com/in/deetya-s-0a94403a4" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="foot"><span>© 2026 Deetya Dharsha. Building. Inventing. Understanding.</span>${soc()}</div></section>`;
+
+function home(){return `
+<section class="panel p1">${topbar()}
+ <div class="hero c"><div class="av"><img src="images/portrait.jpg" alt="Deetya Dharsha"><span class="tagp">Deetya Dharsha ✦</span></div>
+ <h1>Building, inventing <span class="g">and understanding the world.</span></h1>
+ <a class="pill dk" href="#research">Latest research ↗</a></div></section>
+<section class="panel p2"><div class="logos"><span>Cambridge CCIR</span><span>IASC · NASA partner</span><span>Pan-STARRS</span><span>The Pad Project</span><span>The Earth Prize</span><span>British CREST</span></div></section>
+<section class="panel p3 c">
+ <div class="sec"><h2>Researcher, writer and podcaster, <span class="g">asking questions across science and stories.</span></h2>
+ <div class="div"><span class="tagp">What I do</span></div>
+ <div class="svc">
+  <a href="#research">${icon.research}<h3>Research</h3><p>Quantum clocks, algae that clean water and asteroid hunting.</p></a>
+  <a href="#writing">${icon.writing}<h3>Writing</h3><p>Essays on Medium, a monthly Substack and stories for kids.</p></a>
+  <a href="#voice">${icon.podcast}<h3>Podcast</h3><p>Three shows on Spotify, Podbean and All India Radio.</p></a>
+  <a href="#impact">${icon.impact}<h3>Impact</h3><p>Community service, The Pad Project and the United Nations.</p></a>
+ </div></div>
+
+ <div class="blk" id="research"><h2>Selected research</h2><div class="div"><span class="tagp">Research</span></div>
+  <div class="cards">${R.filter(r=>r.img).map(r=>card('#'+r.id,r.img,r.t,r.c)).join('')}</div><h3 style="font-size:14px;color:var(--grey);margin:28px 0 10px 6px;text-align:left">More projects</h3>${rows(R.filter(r=>!r.img).map(r=>[r.t,r.c,'#'+r.id]))}</div>
+
+ <div class="blk" id="writing"><h2>Words I’ve written</h2><div class="div"><span class="tagp">Writing</span></div>
+  <div class="cards">${W.map(w=>card(w[0],w[1],w[2],w[3],1)).join('')}</div>
+  <p class="g" style="max-width:56ch;margin:40px auto 18px">RobinAge: when I was 7 in the US, my mom had me write reflections on the books I read. I kept the habit and began writing my own stories.</p>
+  <div class="cards">${ST.map(s=>card('https://www.robinage.com/'+s[0]+'/',s[1],s[2],'RobinAge',1)).join('')}</div></div>
+
+ <div class="blk" id="voice"><h2>Voice &amp; impact</h2><div class="div"><span class="tagp">Podcast &amp; impact</span></div>
+  <div class="two" style="text-align:left"><div><h3>Podcasts</h3>${rows([['Between the Noise','Spotify'],['Cosmic Connections','Podbean'],['All India Radio','Radio']])}</div>
+  <div id="impact"><h3>Impact</h3>${rows([['The Pad Project','Ambassador 2025–26'],['United Nations',''],['Kuzhalosai','Community service'],['Exnora','Community service'],['Shore Guardians','Community service']])}</div></div></div>
+
+ <div class="blk" id="awards"><h2>Recognition</h2><div class="div"><span class="tagp">Awards</span></div>
+  <div class="two" style="text-align:left"><div><h3>Awards &amp; scholarships</h3>${rows([['CCIR STEM Scholarship','Top ~40% of admitted, 2024','#quantum-clock'],['CCIR Winter Symposium 2025','Presenter','#quantum-clock'],['British CREST Gold Award','','#quantum-clock'],['The Earth Prize','2026 entry','#algal-research'],['Blue Ocean Competition','']])}</div>
+  <div><h3>Essay competitions</h3>${rows([['Harvard Crimson',''],['John Locke Institute',''],['Queen’s Commonwealth','']])}<h3 style="margin-top:18px">Beyond class</h3><div class="chips" style="justify-content:flex-start">${['School','Track & field (states)','Interschool basketball','Bharatanatyam','Theatre'].map(x=>`<span class="pill">${x}</span>`).join('')}</div></div></div></div>
+ <div style="height:clamp(40px,6vw,70px)"></div>
+</section>
+${cta()}`;}
+
+function detail(r){
+ const box=(t,h)=>`<div class="ds"><h3>${e(t)}</h3><div class="box">${h}</div></div>`;
+ let h=`<section class="panel p1">${topbar()}<div class="dh c"><a class="back" href="#research">← All research</a><br><br><small>${e(r.c)}</small><h1>${e(r.t)}</h1><p>${e(r.lede||'Write-up coming soon.')}</p></div></section><section class="panel p3" style="padding-bottom:clamp(40px,6vw,70px)">`;
+ if(r.sub)h+=box('Overview',`<p>${e(r.sub)}</p>`);
+ if(r.ach)h+=box('Achievements',`<ol>${r.ach.map(a=>`<li>${e(a)}</li>`).join('')}</ol>`);
+ if(r.abs)h+=box('Abstract',`<details><summary>Read the abstract</summary><p style="margin-top:10px">${e(r.abs)}</p></details>`);
+ if(r.read)h+=box('Read & watch',r.read.map(x=>`<a class="lnk" href="${x[1]}" target="_blank" rel="noopener">${e(x[0])}<span>${e(x[2])}</span></a>`).join('')+(r.video?`<p style="margin-top:10px;color:var(--grey)">${e(r.video)}</p>`:''));
+ if(r.notes)h+=box('Highlights',`<div class="nt">${r.notes.map(n=>`<h4>${e(n[0])}</h4>${n[1].split('|').map(p=>`<p>${e(p)}</p>`).join('')}<img src="images/${n[2]}" alt="${e(n[0])}" loading="lazy">`).join('')}</div>`);
+ if(r.lab)h+=box('From the lab',`<p style="color:var(--grey)">${e(r.labT)}</p><div class="gal">${r.lab.map(x=>`<figure><img src="images/${x[0]}" alt="${e(x[1])}" loading="lazy"><figcaption>${e(x[1])}</figcaption></figure>`).join('')}</div>`);
+ if(r.cert)h+=box('Certificate',`<div class="gal ct">${r.cert.map(x=>`<figure><img src="images/${x[0]}" alt="${e(x[1])}" loading="lazy"><figcaption>${e(x[1])}</figcaption></figure>`).join('')}</div>`);
+ return h+'</section>'+cta();
+}
+
+function route(){
+ const id=location.hash.slice(1);const r=R.find(x=>x.id===id);
+ $('app').innerHTML=r?detail(r):home();
+ document.title=r?r.t+' — Deetya Dharsha':'Deetya Dharsha — Building. Inventing. Understanding.';
+ if(r)scrollTo(0,0);else if(id){const t=document.getElementById(id);t?t.scrollIntoView():scrollTo(0,0)}
+}
+document.addEventListener('click',async ev=>{
+ if(ev.target.id!=='cp')return;
+ try{await navigator.clipboard.writeText(EMAIL);toast('Email copied')}catch(_){toast(EMAIL)}
+});
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
