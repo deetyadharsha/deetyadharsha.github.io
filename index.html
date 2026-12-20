@@ -164,6 +164,15 @@ details summary{cursor:pointer;font-weight:600}
 .sbox p{margin:0 0 22px;max-width:60ch}
 .sbox .cards a{background:#efefed}
 .tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(max-width:640px){.tgrid{grid-template-columns:minmax(0,1fr)}}.tdoc{background:#efefed;border-radius:18px;padding:clamp(12px,2vw,18px)}.tdoc small{font-size:12.5px;font-weight:600;color:#e889a6}.tdoc h3{font-size:24px;font-weight:700;margin:2px 0}.tdoc p{margin:0 0 12px;font-weight:600}.tnote{font-size:12.5px;color:var(--grey);margin:12px 0 0}.tdoc img{width:100%;border-radius:10px;box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}.tdoc span{display:block;font-size:12.5px;color:var(--grey);margin-top:10px}
+.tmed{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:8px}.tmed img{aspect-ratio:3/4;object-fit:cover!important}
+.th{font-size:20px;font-weight:700;margin:30px 0 12px;letter-spacing:-.02em}.th span{display:block;font-size:13px;font-weight:500;color:var(--grey);letter-spacing:0}
+.tgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tf{margin:0;background:#efefed;border-radius:16px;padding:10px}
+.tf img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:10px;background:#fff;display:block}
+.tf figcaption{padding:10px 4px 4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.tf b{font-size:15px;font-weight:700}.tf em{font-style:normal;font-size:12.5px;color:var(--grey);width:100%}
+.tf .g1,.tf .g2{font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px}.tf .g1{background:#f7bfd0;color:#2a2a2a}.tf .g2{background:#fff;color:#555}
+@media(max-width:700px){.tgal{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.tgal{grid-template-columns:minmax(0,1fr)}}
 .sx{position:absolute;top:16px;right:22px;width:44px;height:44px;border-radius:50%;border:1.5px solid #2a2a2a;background:#fff;font-size:24px;line-height:1;cursor:pointer}
 .sx:hover{background:#f7bfd0}
 .sdlg[open] .sbox{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
@@ -219,8 +228,10 @@ const W=[
  ['https://deetyadharsha.substack.com/p/new-year-new-beginnings-january-newletter','s-jan.jpg','January 2026: new year, new beginnings','Substack']];
 const ST=[['the-day-the-clock-refused-me','story2.jpg','The Day the Clock Refused Me'],['hogarts-whispering-watch','story3.jpg','Hogarts Whispering Watch'],['the-broken-watch','story4.jpg','The Broken Watch'],['the-3-clocks','story5.jpg','The 3 Clocks'],['the-jackal-and-the-dog','story6.jpg','The Jackal and the Dog'],['miras-echo','story7.jpg','Miras Echo'],['the-willow-tree','story8.jpg','The Willow Tree']];
 
+const TRK={state:[['state-2.jpg','200 m','First place'],['state-1.jpg','100 m','Second place'],['state-3.jpg','Long jump','Second place']],
+school:[['school-1.jpg','100 m','First place','Aug 2024 · Grade XI'],['school-8.jpg','Hurdles','Second place','Mar 2022 · Grade VIII'],['school-9.jpg','Relay','Second place','Mar 2022 · Grade VIII'],['school-6.jpg','Hurdles','Second place','Aug 2019 · Grade VI'],['school-7.jpg','4 × 100 m relay','First place','Aug 2019 · Grade VI'],['school-4.jpg','150 m','First place','Dec 2018 · Grade V'],['school-5.jpg','Relay','First place','Dec 2018 · Grade V'],['school-2.jpg','150 m','First place','Oct 2017 · Grade IV'],['school-3.jpg','Relay','First place','Oct 2017 · Grade IV']]};
 const BX=[
- {t:'Track & field',s:'State level',x:3,y:2,r:-12},
+ {t:'Track & field',s:'State level',x:3,y:2,r:-12,href:'#track',open:'track'},
  {t:'Bharatanatyam',s:'Classical dance',x:56,y:8,r:-9},
  {t:'Basketball',s:'Interschool',x:24,y:33,r:9},
  {t:'Theatre',s:'On stage',x:2,y:60,r:-10,href:'#theatre',open:'theatre'},
@@ -331,6 +342,12 @@ document.addEventListener('click',ev=>{
  const o=ev.target.closest('[data-open]');
  if(o){ev.preventDefault();const k=o.dataset.open,d=$('sdlg');
   if(k==='stories'){$('sbn').textContent='6';$('sbody').innerHTML=`<small>RobinAge · 7 stories</small><h2 id="sdt">Stories</h2><p class="g">When I was 7 in the US, my mom had me write reflections on the books I read. I kept the habit and began writing my own stories.</p><div class="cards">${ST.map(s=>card('https://www.robinage.com/'+s[0]+'/',s[1],s[2],'RobinAge',1)).join('')}</div>`}
+  if(k==='track'){$('sbn').textContent='1';const fig=(f,t,p,m)=>`<figure class="tf"><img src="images/track/${f}" alt="${e(t)} certificate, ${e(p)}" loading="lazy"><figcaption><b>${e(t)}</b><span class="${p.startsWith('First')?'g1':'g2'}">${e(p)}</span><em>${e(m)}</em></figcaption></figure>`;
+  $('sbody').innerHTML=`<small>State level</small><h2 id="sdt">Track &amp; field</h2><p class="g">At the 2024 Tamil Nadu State Level Athletic Championship I won <b style="color:var(--ink)">first place in the 200 m</b> and <b style="color:var(--ink)">second place in the 100 m and long jump</b>. At school I’ve placed in sprints, relays and hurdles since 2017.</p>
+  <div class="tmed"><figure class="tf"><img src="images/track/medals-state.jpg" alt="Three Tamil Nadu State Level Athletic Championship medals: silver, bronze-gold and silver" loading="lazy"><figcaption><b>State championship medals</b><em>Tamil Nadu, 2024</em></figcaption></figure><figure class="tf"><img src="images/track/medals-all.jpg" alt="All of Deetya's track medals laid out together" loading="lazy"><figcaption><b>All my track medals</b><em>School and state</em></figcaption></figure></div>
+  <h3 class="th">Tamil Nadu State Level Athletic Championship 2024<span>SDAT Nehru Park Stadium, Chennai</span></h3><div class="tgal">${TRK.state.map(x=>fig(x[0],x[1],x[2],'State level · 2024')).join('')}</div>
+  <h3 class="th">School sports meets<span>The Indian Public School, Chennai</span></h3><div class="tgal">${TRK.school.map(x=>fig(...x)).join('')}</div>
+  <p class="tnote">Personal details on the state certificates are blurred.</p>`}
   if(k==='theatre'){$('sbn').textContent='4';$('sbody').innerHTML=`<small>On stage</small><h2 id="sdt">Theatre</h2><p class="g">I’ve taken the Trinity College London Speech &amp; Drama exams, earning a <b style="color:var(--ink)">Distinction</b> at Grade 5 and a <b style="color:var(--ink)">Merit</b> at Grade 6.</p><div class="tgrid">${[['Grade 5','February 2024','91/100 · Distinction','trinity-speech-drama-2024.jpg'],['Grade 6','February 2025','76/100 · Merit','trinity-speech-drama-2025.jpg']].map(g=>`<div class="tdoc"><small>${g[1]}</small><h3>${g[0]}</h3><p>${g[2]}</p><img src="images/${g[3]}" alt="Trinity Speech and Drama ${g[1]} results with Deetya Dharsha's row highlighted: ${g[0]}, ${g[2]}. Other candidates are blurred."></div>`).join('')}</div><p class="tnote">Other candidates’ details are blurred for their privacy.</p>`}
   d.showModal();return}
  if(ev.target.id==='sx'||ev.target.id==='sdlg')$('sdlg').close();
