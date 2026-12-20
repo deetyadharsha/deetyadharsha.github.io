@@ -132,6 +132,7 @@ details summary{cursor:pointer;font-weight:600}
 .act p{margin:4px 0 14px;font-size:clamp(16px,1.6vw,19px);line-height:1.45;color:var(--grey);font-weight:400}
 .act small{display:block;font-size:12px;font-weight:600;color:var(--soft);margin-bottom:6px}
 .act a{font-size:13px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
+.arts{display:grid;gap:8px}.arts a{border:0!important;font-size:13.5px!important;line-height:1.35}.arts a:hover{text-decoration:underline}
 .act.fade .n,.act.fade .t{opacity:0;transform:translateY(8px)}
 .act .n,.act .t{transition:opacity .35s,transform .35s}
 .dfoot{position:absolute;right:clamp(8px,3vw,40px);bottom:28px;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--soft)}
@@ -194,7 +195,7 @@ const R=[
  {id:'skateboard-modelling',t:'Skateboard Mathematical Modelling',c:'Maths'},
  {id:'gravity-carts',t:'Pulley Radius Effect on Gravity Carts',c:'Physics'},
  {id:'citric-acid-chelation',t:'Chelation of Citric Acid with Iron in Green Leafy Foods',c:'Chemistry'},
- {id:'researched-articles',t:'Researched articles',c:'Materials science · Medium',art:1}
+ {id:'researched-articles',t:'Researched articles',c:'Medium',art:1}
 ];
 const W=[
  ['https://medium.com/@ddeetya31/what-if-your-bandage-could-sense-swelling-and-tighten-itself-smps-in-4d-printing-9e10bbaa6f77','m-bandage.jpg','What if your bandage could sense swelling and tighten itself?','Medium'],
@@ -234,7 +235,7 @@ function home(){return `
  <div class="div"><span class="tagp">What I do</span></div>
  <div class="svc">
   <a href="#research">${icon.research}<h3>Research</h3><p>Quantum clocks, algae that clean water and asteroid hunting.</p></a>
-  <a href="#writing">${icon.writing}<h3>Writing</h3><p>Essays on Medium, a monthly Substack and stories for kids.</p></a>
+  <a href="#research">${icon.writing}<h3>Writing</h3><p>Researched articles on Medium and stories for kids.</p></a>
   <a href="#voice">${icon.podcast}<h3>Podcast</h3><p>Three shows on Spotify, Podbean and All India Radio.</p></a>
   <a href="#impact">${icon.impact}<h3>Impact</h3><p>Community service, The Pad Project and the United Nations.</p></a>
  </div></div>
@@ -245,11 +246,7 @@ function home(){return `
    <div class="act" id="act" style="--cx:-260px;--r:440px" aria-live="polite"></div>
    <div class="dfoot"><em style="font-style:normal">Research</em><span></span><b id="dpos">01 / ${String(R.length).padStart(2,'0')}</b></div>
   </div></div></div>
-  <div class="blk" id="articles" style="margin-top:24px"><div class="div"><span class="tagp">Ø8 · Researched articles</span></div><div class="cards c2">${W.slice(0,2).map(w=>card(w[0],w[1],w[2],w[3],1)).join('')}</div></div></div>
-
- <div class="blk" id="writing"><h2>Words I’ve written</h2><div class="div"><span class="tagp">Writing</span></div>
-  <div class="cards">${W.map(w=>card(w[0],w[1],w[2],w[3],1)).join('')}</div>
-  </div>
+</div>
 
  <div class="blk" id="voice"><h2>Voice &amp; impact</h2><div class="div"><span class="tagp">Podcast &amp; impact</span></div>
   <div class="two" style="text-align:left"><div><h3>Podcasts</h3>${rows([['Between the Noise','Spotify'],['Cosmic Connections','Podbean'],['All India Radio','Radio']])}</div>
@@ -283,7 +280,7 @@ function detail(r){
 }
 
 
-const BLURB={'quantum-clock':'modelling an atomic clock to detect gravitational redshift.','algal-research':'which algae pull heavy metals out of contaminated water.','asteroid-search':'hunting near-Earth objects in real telescope data.','indigo-carmine':'how indigo carmine dye forms complexes.','skateboard-modelling':'the maths behind a skateboard in motion.','gravity-carts':'how pulley radius changes a gravity cart’s speed.','citric-acid-chelation':'how citric acid binds iron in green leafy foods.','researched-articles':'two articles on shape memory polymers: smart bandages and a framework to predict how they behave.'};
+const BLURB={'quantum-clock':'modelling an atomic clock to detect gravitational redshift.','algal-research':'which algae pull heavy metals out of contaminated water.','asteroid-search':'hunting near-Earth objects in real telescope data.','indigo-carmine':'how indigo carmine dye forms complexes.','skateboard-modelling':'the maths behind a skateboard in motion.','gravity-carts':'how pulley radius changes a gravity cart’s speed.','citric-acid-chelation':'how citric acid binds iron in green leafy foods.','researched-articles':'three articles on Medium: smart bandages, shape memory polymers and coral reef restoration.'};
 let dialOff=null;
 function initDial(){
  if(dialOff){dialOff();dialOff=null}
@@ -297,7 +294,7 @@ function initDial(){
   rot.style.transform=`rotate(${-i*STEP}deg)`;
   ticks.forEach((t,k)=>{t.classList.toggle('on',k===i);const d=Math.abs(k-i);t.classList.toggle('far',mob?(d===1||d>2):d>3)});
   act.classList.add('fade');
-  setTimeout(()=>{act.innerHTML=`<div class="n">${String(i+1).padStart(2,'0').replace(/0/g,'Ø')}</div><div class="t"><small>${e(x.c)}</small><b>${e(x.t)}</b><p>${e(BLURB[x.id]||x.lede||'')}</p>${x.art?`<a href="#articles">See the articles ↓</a>`:`<a href="#${x.id}">${x.img?'Read the research →':'Write-up coming soon →'}</a>`}</div>`;act.classList.remove('fade')},cur<0?0:180);
+  setTimeout(()=>{act.innerHTML=`<div class="n">${String(i+1).padStart(2,'0').replace(/0/g,'Ø')}</div><div class="t"><small>${e(x.c)}</small><b>${e(x.t)}</b><p>${e(BLURB[x.id]||x.lede||'')}</p>${x.art?`<div class="arts">${W.slice(0,3).map(w=>`<a href="${w[0]}" target="_blank" rel="noopener">${e(w[2])} ↗</a>`).join('')}</div>`:`<a href="#${x.id}">${x.img?'Read the research →':'Write-up coming soon →'}</a>`}</div>`;act.classList.remove('fade')},cur<0?0:180);
   $('dpos').textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');};
  const onS=()=>{const b=tr.getBoundingClientRect(),h=tr.offsetHeight-innerHeight;const p=Math.min(1,Math.max(0,-b.top/h));show(Math.min(n-1,Math.round(p*(n-1))))};
  const go=i=>{const top=tr.getBoundingClientRect().top+scrollY;scrollTo({top:top+(tr.offsetHeight-innerHeight)*i/(n-1)+2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
